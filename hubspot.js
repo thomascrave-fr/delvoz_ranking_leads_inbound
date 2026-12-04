@@ -1,13 +1,23 @@
 const BASE = 'https://api.hubapi.com';
 
+const pause = (ms) => new Promise((ok) => setTimeout(ok, ms));
+
+// En cas de limite de débit HubSpot (429, environ 5 recherches par seconde), on attend et on réessaie
 export async function api(env, method, chemin, corps) {
-  const r = await fetch(BASE + chemin, {
-    method,
-    headers: { Authorization: `Bearer ${env.HUBSPOT_TOKEN}`, 'Content-Type': 'application/json' },
-    body: corps ? JSON.stringify(corps) : undefined,
-  });
-  if (!r.ok) throw new Error(`HubSpot ${r.status} ${chemin}: ${await r.text()}`);
-  return r.json();
+  for (let essai = 0; ; essai++) {
+    const r = await fetch(BASE + chemin, {
+      method,
+      headers: { Authorization: `Bearer ${env.HUBSPOT_TOKEN}`, 'Content-Type': 'application/json' },
+      body: corps ? JSON.stringify(corps) : undefined,
+    });
+    if (r.status === 429 && essai < 6) {
+      await r.text();
+      await pause(1100 * (essai + 1));
+      continue;
+    }
+    if (!r.ok) throw new Error(`HubSpot ${r.status} ${chemin}: ${await r.text()}`);
+    return r.json();
+  }
 }
 
 // groupes : tableau de tableaux de filtres (OR entre groupes, ET à l'intérieur)
