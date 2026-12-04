@@ -264,8 +264,7 @@ export const PAGE_HTML = `<!doctype html>
         <tr><td>Réunions créées, du 1er au 4e</td><td>20 / 15 / 10 / 0</td></tr>
         <tr><td>Devis envoyés, du 1er au 4e</td><td>25 / 20 / 15 / 10</td></tr>
         <tr><td>Transactions gagnées, du 1er au 4e</td><td>30 / 25 / 20 / 15</td></tr>
-        <tr><td>Lead non traité, hors inter-marque et Agremy (à partir de la S50)</td><td>plus de 24 h : −10<br>plus de 48 h : −20</td></tr>
-        <tr><td>Lead inter-marque non traité (à partir de la S50)</td><td>plus de 48 h : −10</td></tr>
+        <tr><td>Lead non traité : inbound, inter-marque ou Agremy (à partir de la S50)</td><td>plus de 24 h : −10<br>plus de 48 h : −20</td></tr>
       </table>
       <p class="aide" style="margin-top:12px">Leads inbound avec une provenance renseignée, inter-marques compris, plus les leads Agremy. Le malus est compté depuis l'attribution du propriétaire et se répète chaque semaine tant que le lead n'est pas traité. Le délai est compté en heures ouvrées : du lundi au vendredi, de 9 h à 12 h et de 14 h à 18 h, hors jours fériés. La semaine se clôture le vendredi à 18 h. À zéro réunion, devis ou transaction, aucun point n'est attribué.</p>
     </section>

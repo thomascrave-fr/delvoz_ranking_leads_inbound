@@ -567,7 +567,7 @@ export default {
               else raisons.push('provenance vide (et pas Agremy)');
             }
             if (attribution === null || Number.isNaN(attribution)) raisons.push('date d\'attribution du propriétaire vide');
-            else if (malus === 0) raisons.push(inter ? 'inter-marque attribué depuis 48 h ouvrées ou moins' : 'attribué depuis 24 h ouvrées ou moins');
+            else if (malus === 0) raisons.push('attribué depuis 24 h ouvrées ou moins');
             return {
               id,
               nom_lead: p.hs_lead_name,
