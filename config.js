@@ -45,8 +45,9 @@ export const CONFIG = {
 
   // Leads oubliés, seuils en heures ouvrées depuis l'attribution du propriétaire
   malusOubli: {
-    horsInterMarque: [{ heures: 48, points: -20 }, { heures: 24, points: -10 }], // palier le plus haut uniquement
-    interMarque: [{ heures: 48, points: -10 }],
+    // Même règle pour inbound, inter-marques et Agremy ; seul le palier le plus haut s'applique
+    horsInterMarque: [{ heures: 48, points: -20 }, { heures: 24, points: -10 }],
+    interMarque: [{ heures: 48, points: -20 }, { heures: 24, points: -10 }],
   },
   debutMalus: { annee: 2026, semaine: 50 }, // leads oubliés comptés à partir de la S50 (4 au 11 décembre)
 
