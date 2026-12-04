@@ -1,7 +1,7 @@
 // Règles de calcul du score. Fonctions pures : aucune lecture HubSpot ni base ici.
 // Barèmes pour 4 sales (1er au 4e). Un compteur à 0 donne toujours 0 point.
 export const BAREMES = {
-  reunions: [20, 15, 10, 0],
+  reunions: [20, 15, 10, 5],
   devis: [25, 20, 15, 10],
   transactions: [30, 25, 20, 15],
 };
