@@ -1,0 +1,13 @@
+name = "delvoz-ranking-leads-inbound"
+main = "index.js"
+compatibility_date = "2026-01-01"
+preview_urls = false
+
+[[d1_databases]]
+binding = "DB"
+database_name = "delvoz-ranking-leads-inbound"
+database_id = "A_REMPLIR"
+
+# Toutes les heures le vendredi (UTC). Le Worker ne recalcule que si l'heure de Paris est 18h.
+[triggers]
+crons = ["0 * * * 5"]
